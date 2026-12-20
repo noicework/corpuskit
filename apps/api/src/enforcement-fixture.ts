@@ -661,11 +661,11 @@ export function createEnforcementFixture(
     BINDING_KEY: options.bindingKey ?? btoa('x'.repeat(32)),
     PLATFORM_DOMAIN: options.platformDomain,
     SHOWCASE_PORTALS: 'marine,grains',
-  })
+  }, now)
   const stores = {
     ...durable,
     ...(ownedAdapter === 'local'
-      ? localOwnedStores(directory, state.rbacDatabase, state.rbac.audit)
+      ? localOwnedStores(directory, state.rbacDatabase, state.rbac.audit, undefined, now)
       : {}),
     tenants: durable.tenants,
   }

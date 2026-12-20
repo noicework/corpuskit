@@ -46,7 +46,8 @@ function harness(
   options: { fail?: boolean; optIn?: boolean; notifier?: boolean; now?: () => number } = {},
 ) {
   const directory = Deno.makeTempDirSync({ prefix: 'site-feedback-' })
-  const store = new SiteFeedbackStore(directory)
+  // The handler's clock, so a message stamped by a fixed clock is not aged out by the real one.
+  const store = new SiteFeedbackStore(directory, options.now)
   const delivered: SiteFeedbackRecord[] = []
   let address = '203.0.113.10'
   const notifier: SiteFeedbackNotifier = (portal, record) => {
@@ -416,13 +417,14 @@ for (
 }
 
 Deno.test('the daily maintenance pass removes expired messages on both runtimes', async () => {
-  const now = Date.now()
   const f = createEnforcementFixture()
+  // One clock for both runtimes: the fixture's, which its stores age messages by.
+  const now = f.now()
   const directory = Deno.makeTempDirSync({ prefix: 'site-feedback-purge-' })
   const env = { DATA_DIR: directory, TENANTS_PATH: join(directory, 'tenants.json') }
   const { database, rbac } = openLocalRbac(env)
   try {
-    const local = new SiteFeedbackStore(directory)
+    const local = new SiteFeedbackStore(directory, f.now)
     for (const store of [f.stores.siteFeedback, local] as SiteFeedbackStoreApi[]) {
       store.save('a', record(1, now - DAY, 'a'))
       store.save('a', record(2, now - (SITE_FEEDBACK_DAYS + 1) * DAY, 'a'))
