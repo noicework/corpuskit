@@ -7,7 +7,6 @@ and contributors.
 Licensed under the Apache License, Version 2.0. See the LICENSE file for the
 full terms.
 
-CorpusKit is an independent open source project. It is built to run on Progress
-Agentic RAG, and is not a Progress Software product. "Progress" and "Agentic RAG"
-are marks of Progress Software Corporation, used here only to identify the
-platform this software integrates with.
+CorpusKit is an independent open source project. It is built to run on the
+Progress Data Platform, and is not a Progress Software product. Progress is a
+trademark of Progress Software Corporation.

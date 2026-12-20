@@ -53,8 +53,8 @@ describe('How this works page', () => {
   })
 
   it('names the platform exactly once, in the technical note', () => {
-    expect(pageSource.match(/Progress Agentic RAG/g)?.length).toBe(1)
-    expect(pageSource).toContain('(retrieval-augmented generation)')
+    expect(pageSource.match(/Progress Data Platform/g)?.length).toBe(1)
+    expect(pageSource).not.toContain('Agentic RAG')
   })
 
   it('keeps all six step titles and details readable and includes an accessible description', () => {

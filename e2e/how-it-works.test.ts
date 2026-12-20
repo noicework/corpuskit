@@ -67,7 +67,7 @@ describe('How this works', () => {
           steps: Array.from(visibleFlows[0]?.querySelectorAll('li') ?? []).map((step) =>
             step.querySelector('p')?.textContent?.trim()
           ),
-          platformMentions: (document.body.innerText.match(/Progress Agentic RAG/g) ?? []).length,
+          platformMentions: (document.body.innerText.match(/Progress Data Platform/g) ?? []).length,
           toolLinks: Array.from(document.querySelectorAll<HTMLAnchorElement>('#tools a')).map(
             (a) => a.getAttribute('href'),
           ),

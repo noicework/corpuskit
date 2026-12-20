@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// A stand-in for partners' Progress Agentic RAG knowledge boxes, for the
+// A stand-in for partners' Progress Data Platform knowledge boxes, for the
 // federation tests and the agent ask stub (docs/AGENT-ASK.md). It answers the
 // two calls a peer key may make, POST /find and the box's MCP server
 // (initialize, notifications/initialized, tools/call search_documents), in

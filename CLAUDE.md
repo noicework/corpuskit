@@ -5,7 +5,7 @@ CorpusKit is a **research portal**: a web application where someone explores a b
 and gets fast, credible, beautifully designed answers and discovery. It is built as a reference
 application - the standard other teams point to, not a prototype.
 
-Point it at an empty Progress Agentic RAG knowledge box and it provisions and configures
+Point it at an empty Progress Data Platform knowledge box and it provisions and configures
 everything for the domain you describe, then opens as a branded, cited, explorable portal over
 your corpus.
 
@@ -100,7 +100,7 @@ See `docs/VISION.md` for the standing principles behind these. The essentials:
 - **Use the full screen on large displays.** Responsive scales UP (27-inch, maximised) not only
   down to mobile - wider containers, more columns, content that breathes on 2xl+, prose kept at a
   readable measure. Fixed centred `max-w-6xl` that strands half a monitor is the anti-pattern.
-- **Exploit Progress Agentic RAG maximally.** Use platform features rather than rebuilding them.
+- **Exploit the Progress Data Platform maximally.** Use platform features rather than rebuilding them.
 - **SQLite (`node:sqlite`) for admin state** that cannot/should not live in the knowledge box.
   This supersedes the earlier no-SQLite rule (JSON stores remain only until the migration).
 - **Search-config isolation is central, not per-request.** Encode label filters in the named
@@ -118,12 +118,12 @@ and delegates well-specified implementation to subagents with the model matched 
 Sonnet for spec-driven implementation, Opus/Fable for judgment-heavy passes (architecture, the
 design system, the world-class polish), Haiku only for trivial mechanical sweeps.
 
-## Developing on Progress Agentic RAG - READ FIRST
-This portal provisions and configures ARAG knowledge boxes, so you are developing on Progress
-Agentic RAG from day one, not "later". **`docs/ARAG-DEV.md` is the hard-won reference** - the
+## Developing on the Progress Data Platform - READ FIRST
+This portal provisions and configures knowledge boxes, so you are developing on the Progress
+Data Platform from day one, not "later". **`docs/ARAG-DEV.md` is the hard-won reference** - the
 working call shapes, the credential model (which token for which call - most 403s are a
 wrong-token bug), the provisioning recipe, and every KNOWN PLATFORM BUG (the `json:true` DA
 generator and the RAO `/session/ephemeral` agent-session are both broken - don't burn cycles
-rediscovering them). Read it before writing any retrieval or provisioning code, and put ARAG
+rediscovering them). Read it before writing any retrieval or provisioning code, and put the platform
 behind the `RetrievalProvider` interface so a stub covers local dev. When you hit something it
 doesn't cover, ask rather than probing the live platform blindly.

@@ -1,6 +1,6 @@
 # LLM footnotes
 
-Footnote-style citations come from the Progress Agentic RAG integration and are bound to the retrieved passages on the server.
+Footnote-style citations come from the Progress Data Platform integration and are bound to the retrieved passages on the server.
 
 ## Switching modes
 

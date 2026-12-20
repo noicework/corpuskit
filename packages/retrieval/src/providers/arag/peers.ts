@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Federation peers (docs/AGENT-ASK.md): a partner's Progress Agentic RAG
+// Federation peers (docs/AGENT-ASK.md): a partner's Progress Data Platform
 // knowledge box, searched with its read-only service-account key, either
 // through the box's retrieval (`arag-kb`: POST /find) or its MCP server
 // (`arag-mcp`: the `search_documents` tool over Streamable HTTP).

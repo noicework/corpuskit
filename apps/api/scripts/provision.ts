@@ -1,5 +1,5 @@
 /**
- * Provision the portal's knowledge boxes on Progress Agentic RAG.
+ * Provision the portal's knowledge boxes on the Progress Data Platform.
  *
  * For each tenant: resolve (or create) its knowledge box, mint a
  * service-account token if the .env has none, push the topic labelset,

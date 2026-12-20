@@ -215,20 +215,20 @@ describe('PortalFooter', () => {
         footer: {
           note: 'Private demonstration. Reproduced courtesy of Example User Group.',
           credits: [{
-            label: 'Powered by Progress Agentic RAG',
-            href: 'https://www.progress.com/agentic-rag',
+            label: 'Built on the Progress Data Platform',
+            href: 'https://www.progress.com/data-platform',
           }],
           poweredBy: true,
         },
       },
     })
     expect(html).toContain('Private demonstration. Reproduced courtesy of Example User Group.')
-    expect(html).toContain('href="https://www.progress.com/agentic-rag" rel="noopener"')
-    expect(html).toContain('Powered by Progress Agentic RAG')
+    expect(html).toContain('href="https://www.progress.com/data-platform" rel="noopener"')
+    expect(html).toContain('Built on the Progress Data Platform')
     expect(html).toContain(EXTERNAL_LINK_NOTE)
     // The credit sits after the note and before "Powered by CorpusKit".
     const note = html.indexOf('Private demonstration.')
-    const credit = html.indexOf('Powered by Progress Agentic RAG')
+    const credit = html.indexOf('Built on the Progress Data Platform')
     expect(note).toBeLessThan(credit)
     expect(credit).toBeLessThan(html.indexOf('Powered by CorpusKit'))
   })

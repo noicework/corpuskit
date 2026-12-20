@@ -37,7 +37,7 @@ a TODO that reports `not_configured`), so today every opted-in portal composes.
 
 ## Federation peers
 
-A portal's composed answers can also search **federation peers**: partners' Progress Agentic RAG
+A portal's composed answers can also search **federation peers**: partners' Progress Data Platform
 knowledge boxes, reached with the partner's read-only service-account key. Peers are what lets a
 single portal host, which serves only its own routes, compose one answer across its own
 collection and its partners'. The host's model writes the answer, once.

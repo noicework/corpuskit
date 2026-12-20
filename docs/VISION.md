@@ -2,7 +2,7 @@
 
 
 ## The one-line vision
-A world-class, multi-tenant research portal that you point at a blank Progress Agentic RAG
+A world-class, multi-tenant research portal that you point at a blank Progress Data Platform
 knowledge box: the application provisions and configures everything for the domain you describe
 (knowledge graph, agents, labels, suggested questions, branding), then gives that organisation's
 researchers a fast, credible, beautifully designed way to explore and question their entire
@@ -41,7 +41,7 @@ Two heroes, one per persona:
 ## 4. Stack
 **React + TypeScript + Vite front end, thin typed Fastify API server** (confirmed 2026-08-21).
 The AI/retrieval layer lives behind a clean `RetrievalProvider` interface on the server; the
-Progress Agentic RAG wiring is configuration, not code spread through the UI. No LLM or vector
+Progress Data Platform wiring is configuration, not code spread through the UI. No LLM or vector
 store is hardcoded into components.
 
 ## 5. Sample corpus for the build
@@ -58,7 +58,7 @@ These are the standing rules the codebase is built to, not aspirations. They are
 from the code and from `CONTRIBUTING.md`.
 
 - **Nothing faked, ever.** No mock provider, no mock mode. The portal points at a real Progress
-  Agentic RAG knowledge box through the platform API from day one; sample content is real
+  Data Platform knowledge box through the platform API from day one; sample content is real
   documents uploaded into those knowledge boxes. Test doubles live only inside test files. If a
   feature cannot be shown working against a real box, it is not done.
 - **Never a bare unattributed answer.** Every answer carries its sources. Content credibility is

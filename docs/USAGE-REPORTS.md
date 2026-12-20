@@ -235,7 +235,7 @@ match the answer timing columns.
 `consumption_answers` counts questions for which the provider reported token consumption.
 Input and output tokens are summed separately per portal, including consumption reported for
 failed answers and retries. A genuine reported zero remains zero; absent consumption stays
-blank/null, including when a provider reports timings alone. The ARAG adapter already requests
+blank/null, including when a provider reports timings alone. The platform adapter already requests
 `x-show-consumption: true`; this report preserves the consumption it returns. It does not
 estimate tokens when the provider supplies none.
 

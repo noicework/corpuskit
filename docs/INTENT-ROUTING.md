@@ -30,7 +30,7 @@ cycles?", and neither is "SCN8A" typed on its own. Today all three run through o
 hybrid retrieval, twenty candidates, one system prompt, one grounding window. The generic call is
 never wrong enough to notice and never right enough to trust.
 
-Progress Agentic RAG lets a knowledge box hold **named search configurations**: stored objects
+The Progress Data Platform lets a knowledge box hold **named search configurations**: stored objects
 that bake in retrieval features, candidate count, reranking, a filter expression over labels, and
 citation behaviour. The portal already uses four (research search and ask, documentation search
 and ask) to keep in-app help out of research answers. This design generalises that: **one stored

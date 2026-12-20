@@ -151,7 +151,7 @@ export function indexNowKeyFile(
 
 /** The project's one-line description, as the home page and About give it. */
 export const PROJECT_DESCRIPTOR =
-  'CorpusKit, the open source research portal for Progress Agentic RAG'
+  'CorpusKit, the open source research portal for the Progress Data Platform'
 
 const REPOSITORY = 'https://github.com/noicework/corpuskit'
 

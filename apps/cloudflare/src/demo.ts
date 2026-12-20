@@ -27,7 +27,7 @@ export const DEMO_TENANT = TenantConfigSchema.parse({
     { id: 'finding-answers', label: 'Finding answers' },
     { id: 'exploring-the-corpus', label: 'Exploring the collection' },
     { id: 'working-with-the-portal', label: 'Working with the portal' },
-    { id: 'administration', label: 'Administration and ARAG' },
+    { id: 'administration', label: 'Administration and platform' },
   ],
   suggestedQuestions: [
     { id: 'labels', text: 'How do labels and categories improve search and discovery?' },

@@ -1,6 +1,7 @@
 import {
   apexOnlyDocument,
   hostTransportSecurity,
+  movedDocsLocation,
   platformHostnameLocation,
   secureAssetResponse,
   withSecurityHeaders,
@@ -337,6 +338,8 @@ export class LocalIngress {
         }
         const location = platformHostnameLocation(request, platformDomain)
         if (location) return new Response(null, { status: 308, headers: { location } })
+        const moved = movedDocsLocation(request, platformDomain)
+        if (moved) return new Response(null, { status: 301, headers: { location: moved } })
         // As in the Worker: a reserved host that still carries an alias record issues no session
         // until the alias is removed.
         if (

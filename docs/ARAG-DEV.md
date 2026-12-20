@@ -1,11 +1,11 @@
-# Developing on Progress Agentic RAG (ARAG / Nuclia)
+# Developing on the Progress Data Platform
 
-What building CorpusKit taught us about Progress Agentic RAG (the Nuclia-based platform): the
+What building CorpusKit taught us about the Progress Data Platform: the
 credential model, the call shapes that work, and the platform behaviours to plan for. Read it
 before writing any retrieval or provisioning code.
 
 ## Mental model
-ARAG = a managed RAG platform. Per **Knowledge Box (KB)** you: ingest content -> enrich it
+The platform is a managed retrieval and answer service. Per **Knowledge Box (KB)** you: ingest content -> enrich it
 with **Data-Augmentation (DA) agents** (labeler, graph, synthetic-questions, ask/summarize) ->
 retrieve with grounded, **cited** answers (`/ask`) -> score answer quality with **REMi** ->
 optionally expose tools to an agent over **MCP**. Extraction, labels, a knowledge graph, and
@@ -154,7 +154,7 @@ search configurations are all configurable objects ON the KB, viewable in the ad
   `ask` DA task that emits JSON-as-text parsed server-side, OR the query-time `/ask`
   `answer_json_schema` path (which WORKS - see above). Disclose the gap; never fake it.
 - **RAO Retrieval-Agent live sessions (`/session/ephemeral`) fail** with
-  `"unhandled errors in a TaskGroup"` even with zero tools. So "an ARAG agent orchestrating tool
+  `"unhandled errors in a TaskGroup"` even with zero tools. So "a platform agent orchestrating tool
   calls over MCP" is not live today. If you need that pattern, app-orchestrate the same genuine
   calls and disclose it, OR wait for the upstream fix.
 - **`/ask` honours `filter_expression` weakly vs `/find`** - filtered-out resources can still
@@ -176,11 +176,11 @@ search configurations are all configurable objects ON the KB, viewable in the ad
   in `/tasks` `done` even when its output is verifiably on every resource. Verify by fetching the
   resource's fields, not just the status flag.
 
-## Clean architecture for this portal (so ARAG is swappable)
+## Clean architecture for this portal (so the platform is swappable)
 - Put retrieval behind a **`RetrievalProvider` interface** on the server (methods like
-  `ask()`, `search()`, `graph()`, `provisionTenant()`). ARAG is one implementation; a stub/mock is
-  another for local dev without the platform. No ARAG/Nuclia types leak into the UI or components.
-- **Server-side only.** The KB service-account token NEVER reaches the browser - every ARAG call is
+  `ask()`, `search()`, `graph()`, `provisionTenant()`). The platform is one implementation; a stub/mock is
+  another for local dev without it. No platform types leak into the UI or components.
+- **Server-side only.** The KB service-account token NEVER reaches the browser - every platform call is
   proxied through the server. No key in client code, ever.
 - **Provisioning engine (this portal's differentiator):** "point at a blank KB + a domain brief ->
   configure everything" maps directly onto the calls above: create KB (NUA key) -> mint SA token ->
@@ -190,7 +190,7 @@ search configurations are all configurable objects ON the KB, viewable in the ad
   resumable pipeline (tasks are async; poll to completion; labelers strictly sequential).
 
 ## When you hit something not covered here
-The team's internal ARAG factory project has deeper skills (`arag-kb`,
+The team's internal platform factory project has deeper skills (`arag-kb`,
 `rao-workflow`, `arag-demo-app`) and a live memory of every gotcha. Ask the team to relay a
 specific question to the factory session rather than probing the live platform blindly - the factory has
 almost certainly already paid for that lesson.

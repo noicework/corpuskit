@@ -6,7 +6,7 @@ when deploying. This portal does not add a tenant to the production Worker.
 
 The idempotent initializer in `apps/cloudflare/src/acmd-demo.ts` seeds the
 appearance and copies the existing `demo` knowledge-box binding server-side.
-It does not create or modify an ARAG knowledge box. It preserves an existing
+It does not create or modify a knowledge box. It preserves an existing
 ACMD binding and appearance, including a dedicated knowledge box connected
 later through Manage. No credentials are stored in the source tree.
 

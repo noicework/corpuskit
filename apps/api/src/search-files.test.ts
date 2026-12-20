@@ -39,7 +39,7 @@ Deno.test('llms.txt describes the project and links every page the sitemap lists
   const lines = text.split('\n')
   expect(lines[0]).toBe('# CorpusKit')
   expect(lines[2]).toMatch(
-    /^> CorpusKit, the open source research portal for Progress Agentic RAG\. /,
+    /^> CorpusKit, the open source research portal for the Progress Data Platform\. /,
   )
   expect(text.endsWith('\n')).toBe(true)
   // Every link line is `- [title](absolute URL): summary`.

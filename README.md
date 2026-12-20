@@ -1,6 +1,6 @@
 <h1 align="center">CorpusKit</h1>
 
-<p align="center"><strong>The open source research portal for Progress Agentic RAG.</strong></p>
+<p align="center"><strong>The open source research portal for the Progress Data Platform.</strong></p>
 
 <p align="center">
 Point it at an empty knowledge box. It reads your corpus, designs the taxonomy and the knowledge graph<br>
@@ -80,7 +80,7 @@ deployment shows only the portals you create (see `docs/HOSTING.md`, "Showcase p
 - **esbuild** and **tailwindcss**, as standalone binaries on your `PATH` (not via npm - see below).
   Versions are pinned in `Dockerfile` and `.github/workflows/deploy.yml`; keep your local binaries
   in step with those pins (esbuild 0.28.2, Tailwind CSS 4.3.3 at time of writing).
-- **A Progress Agentic RAG account** (zone, account id, NUA key). There is no mock mode - this is a
+- **A Progress Data Platform account** (zone, account id, NUA key). There is no mock mode - this is a
   deliberate product decision ("nothing faked, ever"): the portal always talks to live knowledge
   boxes, never a stub. You cannot run this end-to-end without one.
 
@@ -214,7 +214,7 @@ corpuskit/
         enrich-labels.ts     labelling enrichment pass (deno task enrich)
   packages/
     core/                 shared Zod schemas and types (Tenant, Answer, Citation, Entity, ...)
-    retrieval/             RetrievalProvider interface + the Progress Agentic RAG implementation
+    retrieval/             RetrievalProvider interface + the Progress Data Platform implementation
   content/
     seed/                 seed documents for the showcase tenants - see content/seed/README.md
   docs/                   VISION, ARCHITECTURE, ARAG-DEV, CLOUDFLARE, TEST-FRAMEWORK

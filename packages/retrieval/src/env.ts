@@ -55,7 +55,7 @@ export function envBindings(
 }
 
 /**
- * Build the live Agentic RAG provider from environment variables only (no
+ * Build the live Progress Data Platform provider from environment variables only (no
  * runtime-connectable store) - used by scripts and tests. The API server
  * builds its own provider around a BindingStore instead.
  */

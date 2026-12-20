@@ -6,7 +6,7 @@ needs to pass, and the conventions the codebase follows.
 ## Getting set up
 
 See `README.md` for prerequisites (Deno 2.x, the esbuild and tailwindcss standalone binaries, and a
-Progress Agentic RAG account) and setup steps. There is no mock mode - you will need a real ARAG
+Progress Data Platform account) and setup steps. There is no mock mode - you will need a real
 account to run the app end-to-end, though you can read and typecheck the code without one.
 
 ## No npm
@@ -61,8 +61,8 @@ Run `deno task build:web` first so that the parity journey can serve the built p
   shared `EmptyState`, `ErrorCard` and `Skeleton` components.
 - **Retrieval stays behind the interface.** All AI/retrieval calls go through `packages/retrieval`'s
   `RetrievalProvider` interface (`packages/retrieval/src/provider.ts`). Do not call the Progress
-  Agentic RAG API, or any other LLM/vector store, directly from `apps/web` or from route handlers in
-  `apps/api`.
+  Data Platform API, or any other LLM/vector store, directly from `apps/web` or from route handlers
+  in `apps/api`.
 - **Test doubles live only in test files.** No stub or mock provider ships in product code - see
   `docs/VISION.md`'s "nothing faked, ever" decision.
 

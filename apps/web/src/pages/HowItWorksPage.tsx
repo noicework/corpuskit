@@ -665,12 +665,12 @@ export function HowItWorksPage() {
               <p className='rp-eyebrow text-ink-3'>For technical readers</p>
               <p className='mt-2 text-sm leading-relaxed text-ink-2'>
                 The knowledge index, retrieval, answer generation, citations, the answer quality
-                signal, the enrichment agents and the entity relations graph are provided by
-                Progress Agentic RAG (retrieval-augmented generation), the knowledge platform the
-                portal runs on. The portal adds the intent routing, the verification layer described
-                above, and the reading tools: the reader, document chat, investigations, generation,
-                assessment, watches and exports. The platform sits behind one retrieval interface in
-                the portal, and the credentials for it never reach the browser.
+                signal, the enrichment agents and the entity relations graph are provided by the
+                Progress Data Platform, the knowledge platform the portal runs on. The portal adds
+                the intent routing, the verification layer described above, and the reading tools:
+                the reader, document chat, investigations, generation, assessment, watches and
+                exports. The platform sits behind one retrieval interface in the portal, and the
+                credentials for it never reach the browser.
               </p>
             </div>
           </Section>

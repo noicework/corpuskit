@@ -364,8 +364,8 @@ export const DOC_PAGES: DocPage[] = [
         heading: 'Under the hood',
         body: 'For technical readers. The knowledge index, retrieval, answer generation, ' +
           'citations, the answer quality signal, the enrichment agents and the entity relations ' +
-          'graph are provided by Progress Agentic RAG (retrieval-augmented generation), the ' +
-          'knowledge platform the portal runs on. The portal adds the intent routing, the ' +
+          'graph are provided by the Progress Data Platform, the knowledge platform the ' +
+          'portal runs on. The portal adds the intent routing, the ' +
           'verification layer described above, and the reading tools: the reader, document ' +
           'chat, investigations, generation, assessment, watches and exports. The platform sits ' +
           'behind one retrieval interface in the portal, and the credentials for it never ' +
@@ -1158,14 +1158,22 @@ export const DEVELOPER_DOCS: readonly DeveloperDoc[] = [
       'credential, portal lifecycle and limits, sign-in handoff, host aliases and search engines.',
   },
   {
-    id: 'progress-agentic-rag',
+    id: 'progress-data-platform',
     file: 'ARAG-DEV.md',
-    title: 'Developing on Progress Agentic RAG',
+    title: 'Developing on the Progress Data Platform',
     summary: 'The credential model, working call shapes and architecture for building a ' +
-      'research portal on Progress Agentic RAG, from the CorpusKit project.',
+      'research portal on the Progress Data Platform, from the CorpusKit project.',
     unpublished: ['Known platform issues', 'When you hit something not covered here'],
   },
 ]
+
+/**
+ * Documentation pages whose address changed, each with the id that replaced it. The old address
+ * answers with a permanent redirect, so links and search results that hold it still arrive.
+ */
+export const MOVED_DOC_PAGE_IDS: Readonly<Record<string, string>> = {
+  'progress-agentic-rag': 'progress-data-platform',
+}
 
 /** Whether the public documentation serves a page with this id. */
 export function isPublicDocPageId(id: string): boolean {

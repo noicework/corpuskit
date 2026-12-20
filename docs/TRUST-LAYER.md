@@ -8,7 +8,7 @@ loop and id (`D2-07` is finding 7 of loop 2).
 
 ## What it is, in one paragraph
 
-Progress Agentic RAG retrieves passages, writes an answer and binds citations to it at paragraph
+The Progress Data Platform retrieves passages, writes an answer and binds citations to it at paragraph
 level. Ten personas and four loops of one persona found the same defect shape in that output:
 a figure, drug, year or cohort attributed to a cited paper that does not carry it, under a
 marker the reader trusts. The trust layer is everything the application does around the

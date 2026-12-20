@@ -75,8 +75,8 @@ const DEEP: Profile = {
         note: 'Explore evidence for the future of our coastal waters.',
         credits: [
           {
-            label: 'Powered by Progress Agentic RAG',
-            href: 'https://www.progress.com/agentic-rag',
+            label: 'Built on the Progress Data Platform',
+            href: 'https://www.progress.com/data-platform',
           },
           { label: 'Research library', href: '/library' },
         ],
@@ -116,8 +116,8 @@ const PROFILES: Record<string, Profile> = {
           note: 'Explore evidence for the future of our coastal waters.',
           credits: [
             {
-              label: 'Powered by Progress Agentic RAG',
-              href: 'https://www.progress.com/agentic-rag',
+              label: 'Built on the Progress Data Platform',
+              href: 'https://www.progress.com/data-platform',
             },
             { label: 'Research library', href: '/library' },
           ],

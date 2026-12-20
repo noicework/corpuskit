@@ -1,3 +1,4 @@
+import { MOVED_DOC_PAGE_IDS } from '../../../packages/core/src/docs.ts'
 import { getPlatformDomain } from '../../../packages/core/src/platform-domain.ts'
 import { portalHostnameForSlug } from './cloudflare-domains.ts'
 import { OFF_PLATFORM_TRANSPORT_SECURITY, transportSecurityFor } from './portal-aliases.ts'
@@ -36,6 +37,22 @@ export function platformHostnameLocation(
   const slug = hostname.slice(0, -suffix.length)
   if (portalHostnameForSlug(slug, platformDomain) !== hostname || url.pathname !== '/') return null
   return `/t/${slug}${url.search}`
+}
+
+/**
+ * The new address of a documentation page that moved, for a permanent redirect on the platform
+ * apex. Null for every other request.
+ */
+export function movedDocsLocation(
+  request: Pick<Request, 'method' | 'url'>,
+  domain: string,
+): string | null {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return null
+  const url = new URL(request.url)
+  if (url.hostname.toLowerCase() !== getPlatformDomain(domain)) return null
+  const id = /^\/docs\/([a-z0-9-]+)(?:\.html)?\/?$/.exec(url.pathname)?.[1]
+  const moved = id && Object.hasOwn(MOVED_DOC_PAGE_IDS, id) ? MOVED_DOC_PAGE_IDS[id] : undefined
+  return moved ? `/docs/${moved}${url.search}` : null
 }
 
 /** Static HTML is never stored; other assets and plain refusals cache for five minutes. */
