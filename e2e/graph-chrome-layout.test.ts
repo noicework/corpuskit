@@ -44,6 +44,27 @@ async function geometry(page: Page) {
   })
 }
 
+/**
+ * Resolves with the scroll offset once it has held still for 300ms. A native fling goes on after
+ * the finger lifts, and a touch that lands while one is running only stops it: no click follows.
+ */
+async function settledScroll(page: Page) {
+  return await page.evaluate(() =>
+    new Promise<number>((resolve) => {
+      let last = scrollY, since = performance.now()
+      const tick = () => {
+        if (scrollY !== last) {
+          last = scrollY
+          since = performance.now()
+        }
+        if (performance.now() - since >= 300) resolve(scrollY)
+        else requestAnimationFrame(tick)
+      }
+      requestAnimationFrame(tick)
+    })
+  )
+}
+
 Deno.test('graph fits below compact chrome and recovers mobile navigation only after scrolling past the map', async () => {
   const calls: string[] = []
   const management = new Proxy({}, {
@@ -313,6 +334,9 @@ Deno.test('graph fits below compact chrome and recovers mobile navigation only a
                 .find((element) => element.getBoundingClientRect().height > 0)!
               return masthead.getBoundingClientRect().bottom <= 1
             })
+            // How far the fling carries depends on the browser's timing, and it may still be
+            // running here. Let it finish before measuring or touching the page again.
+            console.log(`[graph-chrome] ${scene} fling-settled`, await settledScroll(page))
             const after = await geometry(page)
             const touches = await page.evaluate(() =>
               Reflect.get(globalThis, '__graphChromeTouches') as {
@@ -355,6 +379,7 @@ Deno.test('graph fits below compact chrome and recovers mobile navigation only a
               scrollTo(0, Math.ceil(scrollY + stage.getBoundingClientRect().bottom))
             })
             await page.waitForSelector('[data-graph-back-top]')
+            console.log(`[graph-chrome] ${scene} past-map-settled`, await settledScroll(page))
             expect((await geometry(page)).stage.bottom).toBeLessThanOrEqual(0)
             // A native tap on the return control recovers visible navigation
             // and restores keyboard focus to the header.
