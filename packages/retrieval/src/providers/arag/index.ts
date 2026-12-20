@@ -1276,7 +1276,7 @@ export interface AragProviderOptions {
 }
 
 /**
- * RetrievalProvider backed by Progress Agentic RAG knowledge boxes - one KB
+ * RetrievalProvider backed by Progress Data Platform knowledge boxes - one KB
  * per tenant, bound by slug. Every answer, search result and resource comes
  * from the live regional API; nothing is fabricated here.
  */

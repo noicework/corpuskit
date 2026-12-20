@@ -18,7 +18,7 @@ Production is published at `https://corpuskit.org`. The Worker also keeps its ge
 4. Record the documentation demo's exact active deployment and Worker version, then deploy the
    preserved package with `cloudflare/wrangler-action@v3` and Wrangler 4.127.1.
 5. Verify the demo's health and its real documentation corpus: search, a cited answer and an
-   out-of-corpus refusal. This is a real ARAG check, not the browser E2E test double. Production
+   out-of-corpus refusal. This is a real platform check, not the browser E2E test double. Production
    waits for this job to pass. The demo has its own existing tenant, binding and Durable Object
    state; no production tenants or credentials are copied into it.
 6. Record production's exact active deployment and version, deploy the same preserved package,
@@ -37,8 +37,8 @@ smoke and no arbitrary tenant override in these workflows. The old `PERSONA_SMOK
 The persona runner also rejects non-demo remote targets before making a request. Localhost
 test-double journeys remain available for development.
 
-The demo gate proves the preserved package works with the demo's real ARAG corpus. It does **not**
-prove any production customer's corpus or ARAG configuration works. Production health, version,
+The demo gate proves the preserved package works with the demo's real corpus. It does **not**
+prove any production customer's corpus or platform configuration works. Production health, version,
 authentication and configured-domain checks remain separate and run against production itself.
 
 GitHub needs `CLOUDFLARE_ACCOUNT_ID` and a narrowly scoped `CLOUDFLARE_API_TOKEN` with Workers
@@ -46,11 +46,11 @@ Scripts edit permission for the target account. Deployment checks use the explic
 and demo hostnames; `CORPUSKIT_BASE_URL` does not redirect the deployment workflow. Leave the
 `CORPUSKIT_RUNTIME_CONFIGURED` repository variable unset for the first deployment. After uploading
 runtime secrets, set it to `true` and rerun the deployment workflow to enable the production identity
-check. The real ARAG functional gate always runs against the existing demo corpus.
+check. The real platform functional gate always runs against the existing demo corpus.
 
 ## Runtime secrets
 
-ARAG and identity credentials belong to the Worker, not the repository or CI logs. After the
+Platform and identity credentials belong to the Worker, not the repository or CI logs. After the
 first deploy creates the Worker, upload the existing local values with Wrangler:
 
 ```sh
@@ -58,7 +58,7 @@ deno task secrets:cloudflare
 ```
 
 The task filters `.env` through an allowlist before calling Wrangler, uses a mode-0600 temporary
-file and removes it immediately. It deliberately refuses to upload the ARAG account provisioning
+file and removes it immediately. It deliberately refuses to upload the platform account provisioning
 credentials.
 
 The allowlist includes the optional `BINDING_KEY` and `OPERATOR_API_KEY` secrets and the optional

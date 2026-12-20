@@ -15,7 +15,7 @@ Deno.test('marketing homepage keeps its approved structure and destinations', ()
   expect(homepage).toContain('href="https://demo.corpuskit.org"')
   expect(homepage).toContain('href="https://github.com/noicework/corpuskit"')
   expect(homepage).toContain('href="https://noice.net.au"')
-  expect(homepage).toContain('href="https://www.progress.com/agentic-rag"')
+  expect(homepage).toContain('href="https://www.progress.com/data-platform"')
 })
 
 Deno.test('marketing pages take canonical and share URLs from the runtime domain', async () => {
@@ -82,7 +82,7 @@ Deno.test('home and About describe the project in JSON-LD that parses', () => {
   )
 })
 
-const DESCRIPTOR = 'CorpusKit, the open source research portal for Progress Agentic RAG'
+const DESCRIPTOR = 'CorpusKit, the open source research portal for the Progress Data Platform'
 
 Deno.test('home and About use one descriptor and tie the project to its other homes', () => {
   for (const html of [homepage, about]) {
@@ -94,7 +94,7 @@ Deno.test('home and About use one descriptor and tie the project to its other ho
     ])
     expect(of('Organization')[0]!.sameAs).toEqual(['https://www.linkedin.com/company/noiceapac/'])
     expect(of('SoftwareApplication')[0]!.description).toMatch(
-      /^The open source research portal for Progress Agentic RAG: /,
+      /^The open source research portal for the Progress Data Platform: /,
     )
     // Both pages link the hosted service, in the page and in the footer.
     expect(html.match(/href="https:\/\/corpuskit\.cloud"/g)!.length).toBeGreaterThanOrEqual(2)
@@ -107,9 +107,11 @@ Deno.test('home and About use one descriptor and tie the project to its other ho
     expect(content.length).toBeLessThanOrEqual(160)
   }
   expect(homepageText).toContain(
-    'CorpusKit is the open source research portal for Progress Agentic RAG.',
+    'CorpusKit is the open source research portal for the Progress Data Platform.',
   )
-  expect(about).toContain('CorpusKit is the open source research portal for Progress Agentic RAG.')
+  expect(about).toContain(
+    'CorpusKit is the open source research portal for the Progress Data Platform.',
+  )
 })
 
 Deno.test('the marketing pages serve their own fonts, with no third-party stylesheet', async () => {
@@ -160,7 +162,9 @@ Deno.test('About answers common questions, and marks up exactly the questions it
   }
   // Scans, audio and video depend on the Progress plan, as the documentation says.
   const content = shown.find(([question]) => question === 'What content can a portal take in?')
-  expect(content?.[1]).toContain('On a Progress Agentic RAG plan that supports them, scanned pages')
+  expect(content?.[1]).toContain(
+    'On a Progress Data Platform plan that supports them, scanned pages',
+  )
   for (const [, answer] of shown) {
     expect(answer).not.toMatch(/including scanned pages/)
   }

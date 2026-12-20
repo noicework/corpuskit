@@ -165,7 +165,7 @@ uploadFile(tenant, { filename, contentType, bytes, method?: string })   // sets 
 resourceExtraction(tenant, id): Promise<{ pages: { number, text }[]; tables: Table[]; chars }>
 ```
 
-The ARAG implementation maps `kind: 'tables'` to `{ ai_tables: {...} }` and `kind: 'visual'` to
+The platform implementation maps `kind: 'tables'` to `{ ai_tables: {...} }` and `kind: 'visual'` to
 a `vllm_config` with the transcription rules and a pinned model. No vendor shape reaches the UI.
 
 **Sandbox box.** `provisionLab(tenant)` creates `research-portal-<slug>-lab` under the account

@@ -16,7 +16,7 @@ research-portal/                      Deno workspace (no package manager, no nod
                                       Citation, Entity, Relation, Assessment, ...)
     retrieval/                        RetrievalProvider interface + providers
       src/provider.ts                 the interface (server-side only)
-      src/providers/arag/             Progress Agentic RAG implementation (the only one)
+      src/providers/arag/             Progress Data Platform implementation (the only one)
   content/seed/                       authored seed corpora, uploaded INTO the knowledge boxes
   docs/
 ```
@@ -87,7 +87,7 @@ interface RetrievalProvider {
 ```
 
 Everything is expressed in **portal domain types** (Answer, Citation, SourcePassage, Entity,
-TrustSignal) - never vendor response shapes. `AragProvider` maps Nuclia's REST API (ask with
+TrustSignal) - never vendor response shapes. `AragProvider` maps the platform's REST API (ask with
 `citations: 'llm_footnotes'`, `/resources`, labelsets, entity groups, task/agent config) into those types.
 The shared server-side citation flag can restore standard attribution; structured JSON does not
 use either citation mode. See `LLM-FOOTNOTES.md` for the wire protocol and compatibility boundaries.
@@ -188,7 +188,7 @@ the stored search configurations behind it are in `docs/INTENT-ROUTING.md`.
 - The answer trust layer (routing, grounding gate, binding, audit, gate, confidence) is
   deterministic and unit-tested module by module; `docs/TRUST-LAYER.md` section 6 lists the
   test files and what each covers.
-- Tests use in-file stub doubles only; no stub ships in product code. CI needs no ARAG
+- Tests use in-file stub doubles only; no stub ships in product code. CI needs no platform
   credentials for the current test suite, which runs entirely against the JSON-file stores and
   in-file doubles.
 - **Not yet built**: there is no component-testing library and no browser-driven smoke suite in
@@ -222,7 +222,7 @@ business routes depend on store interfaces rather than either persistence mechan
 - Repo: `github.com/noicework/corpuskit`, production branch `main`.
 - `.github/workflows/deploy.yml` runs the full gate, builds and dry-runs the Worker package, then
   deploys that preserved package as the `corpuskit` Worker only when the gate passes.
-- Cloudflare auth in CI is a scoped API token stored as `CLOUDFLARE_API_TOKEN`; ARAG and Entra
+- Cloudflare auth in CI is a scoped API token stored as `CLOUDFLARE_API_TOKEN`; platform and Entra
   runtime secrets remain attached to the Worker.
 - Deploying from a developer machine is not permitted: it bypasses the gate and
   leaves production ahead of the repo.

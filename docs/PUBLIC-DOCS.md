@@ -10,8 +10,8 @@ the overview, or 22 HTML pages. Generated output is not tracked.
 
 `DEVELOPER_DOCS` in `packages/core/src/docs.ts` names the repository's own
 Markdown files under `docs/` that the public documentation publishes: Hosting
-(`HOSTING.md`), Architecture (`ARCHITECTURE.md`) and Developing on Progress
-Agentic RAG (`ARAG-DEV.md`), under a Developers group between the Help
+(`HOSTING.md`), Architecture (`ARCHITECTURE.md`) and Developing on the
+Progress Data Platform (`ARAG-DEV.md`), under a Developers group between the Help
 categories and Project. They are public only, not in-app Help. The build drops
 the file's H1 for the page's own title, turns the text before the first `## `
 heading into an Overview section, and starts a section at each `## ` heading.

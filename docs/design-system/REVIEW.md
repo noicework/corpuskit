@@ -283,7 +283,7 @@ Fix: a slight dim and a hairline edge in the dark scheme. P0a.
 ### Deferred: work another session has in flight
 
 - **F21. Footer layout.** The closing row puts copyright, the portal's note and "Powered by
-  CorpusKit" on one baseline. A second credit ("Powered by Progress Agentic RAG") is being added
+  CorpusKit" on one baseline. A second credit ("Built on the Progress Data Platform") is being added
   in `PortalFooter.tsx`, and the row will crowd. `DESIGN-SYSTEM.md` specifies a credits group.
   It is applied after that pull request lands (package P8).
 - **F22. Document header actions.** Delete had no icon beside Save's bookmark. The trash icon is

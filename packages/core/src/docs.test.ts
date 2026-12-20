@@ -82,9 +82,9 @@ describe('documentation content integrity', () => {
     ) {
       expect(text).toContain(phrase)
     }
-    // The platform is named exactly once, in the technical note, with its acronym expanded.
-    expect(text.match(/Progress Agentic RAG/g)?.length).toBe(1)
-    expect(text).toContain('retrieval-augmented generation')
+    // The platform is named exactly once, in the technical note.
+    expect(text.match(/Progress Data Platform/g)?.length).toBe(1)
+    expect(text).not.toContain('Agentic RAG')
     expect(text).toContain('(portable document format)')
     // Live figures belong to the illustrated page, never hardcoded into the prose.
     expect(text).not.toMatch(/\b\d{3,} (?:resources|papers|paragraphs|sentences)\b/)

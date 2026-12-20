@@ -312,8 +312,8 @@ Grid/List, search modes, graph view and layout, and Manage's add-content modes.
 - Footer on `--rp-primary`. Product name `rp-display text-2xl`, tagline and column headings in
   `--rp-on-primary-2`, links in `--rp-on-primary`.
 - Closing row, three zones: copyright (left), the portal's note (middle, `max-w-prose`), and a
-  **credits group** (right): an inline list of credit links ("Powered by CorpusKit", "Powered by
-  Progress Agentic RAG") separated by a middle dot, kept together as a unit. Below `md` the zones
+  **credits group** (right): an inline list of credit links ("Powered by CorpusKit", "Built on the
+  Progress Data Platform") separated by a middle dot, kept together as a unit. Below `md` the zones
   stack in that order and the credits group keeps its own line. All closing-row text is `text-xs`
   in `--rp-on-primary-2`; credit links get padding for a 2.75rem target below `lg`.
 

@@ -191,7 +191,7 @@ export interface CatalogOptions {
 /**
  * The only doorway between the portal and any AI/retrieval backend.
  *
- * Implementations map a vendor API (Progress Agentic RAG) into portal domain
+ * Implementations map a vendor API (the Progress Data Platform) into portal domain
  * types. Nothing vendor-shaped crosses this boundary, so swapping backends is
  * configuration, not a rewrite. Server-side only - credentials never reach
  * the client.

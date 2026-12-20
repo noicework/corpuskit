@@ -2509,6 +2509,19 @@ async function assertEdgeParity() {
       await compare(path, 404, 'public, max-age=300', 'unregistered.example.net')
     }
     await compare('/docs/', 200, 'no-store', h.domain, 'HEAD')
+    // A documentation page that moved answers with a permanent redirect, on the apex only.
+    for (const method of ['GET', 'HEAD']) {
+      await compare(
+        '/docs/progress-agentic-rag?from=search',
+        301,
+        null,
+        h.domain,
+        method,
+        '/docs/progress-data-platform?from=search',
+      )
+    }
+    await compare('/docs/progress-data-platform', 200, 'no-store')
+    await compare('/docs/progress-agentic-rag', 404, 'public, max-age=300', `marine.${h.domain}`)
     await compare('/docs/hosting', 404, 'public, max-age=300', `marine.${h.domain}`, 'HEAD')
     await compare('/?q=one', 308, null, `marine.${h.domain}`, 'GET', '/t/marine?q=one')
     await compare('/?q=two', 308, null, `marine.${h.domain}`, 'HEAD', '/t/marine?q=two')

@@ -103,6 +103,7 @@ import {
   apexOnlyDocument,
   hostTransportSecurity,
   isPublicDocsPath,
+  movedDocsLocation,
   platformHostnameLocation,
   secureAssetResponse,
   withSecurityHeaders,
@@ -665,6 +666,10 @@ async function route(request: Request, env: Env): Promise<Response> {
   const hostnameLocation = platformHostnameLocation(request, platformDomain)
   if (hostnameLocation) {
     return new Response(null, { status: 308, headers: { location: hostnameLocation } })
+  }
+  const movedLocation = movedDocsLocation(request, platformDomain)
+  if (movedLocation) {
+    return new Response(null, { status: 301, headers: { location: movedLocation } })
   }
 
   if (url.pathname.startsWith('/auth/')) {

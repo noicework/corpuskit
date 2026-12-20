@@ -24,12 +24,12 @@ normal HTTPS source URLs. They are distinct from the reserved in-app Help copies
 (`content-type: documentation`, `portal-doc:` origins), which remain isolated by
 the stored search configurations.
 
-OpenRouter credentials belong in ARAG's OpenAI-compatible configuration. The
+OpenRouter credentials belong in the platform's OpenAI-compatible configuration. The
 `corpuskit-demo-flash` and `corpuskit-demo-pro` OpenRouter presets control model
 and provider routing with fallbacks disabled. The Worker explicitly passes
 `ARAG_DA_AGENT_MODEL` into its retrieval provider so demo augmentation uses the
 same configured OpenAI-compatible model instead of the application's default
-augmentation tier. Embeddings, reranking and extraction remain ARAG services.
+augmentation tier. Embeddings, reranking and extraction remain platform services.
 
 The CorpusKit palette starts in light mode independently of saved or system
 preferences, while retaining the viewer toggle for the current visit. The

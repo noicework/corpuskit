@@ -1,6 +1,6 @@
 # Retrieval rules (packages/retrieval)
 
-The ARAG/Progress Agentic RAG integration lives here, behind the `RetrievalProvider` interface. See
+The Progress Data Platform integration lives here, behind the `RetrievalProvider` interface. See
 root `CLAUDE.md` and `docs/ARAG-DEV.md` (the hard-won platform reference - read it before changing
 any call shape; it lists the KNOWN PLATFORM BUGS, e.g. the json-output DA generator 422s, and the
 citations+answer_json_schema crash).
@@ -21,8 +21,8 @@ at runtime that could be centrally managed."
 
 ## Exploit the platform
 
-Use ARAG features (reranker, rag_strategies, graph, REMi, DA agents, classifiers, summaries) rather
-than rebuilding them app-side. The reranker is pinned `predict` on search/ask and the stored
+Use platform features (reranker, rag_strategies, graph, REMi, DA agents, classifiers, summaries)
+rather than rebuilding them app-side. The reranker is pinned `predict` on search/ask and the stored
 configs.
 
 ## Displayable resources / merchandising
