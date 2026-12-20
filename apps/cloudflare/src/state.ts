@@ -2379,9 +2379,14 @@ export interface DurableStores extends RbacStores {
   routing: DurableRoutingLog
 }
 
+/**
+ * `now` is the runtime's one clock for the stores that age records out, so a caller with its own
+ * clock (a test, a replay) keeps writes and retention on the same time.
+ */
 export function durableStores(
   state: DurableState,
   env: Record<string, string | undefined>,
+  now: () => number = Date.now,
 ): DurableStores {
   return {
     portalBackup: durablePortalBackup(state),
@@ -2404,10 +2409,10 @@ export function durableStores(
         showcasePortals(env),
       ),
     ),
-    answerRecords: state.auditedStore('answerRecords', new AnswerRecordStore(state)),
+    answerRecords: state.auditedStore('answerRecords', new AnswerRecordStore(state, now)),
     insights: state.auditedStore('insights', new DurableInsightsStore(state)),
-    feedback: state.auditedStore('feedback', new DurableFeedbackStore(state)),
-    siteFeedback: state.auditedStore('siteFeedback', new DurableSiteFeedbackStore(state)),
+    feedback: state.auditedStore('feedback', new DurableFeedbackStore(state, now)),
+    siteFeedback: state.auditedStore('siteFeedback', new DurableSiteFeedbackStore(state, now)),
     sessions: state.auditedStore('sessions', new DurableSessionsStore(state)),
     watches: state.auditedStore('watches', new DurableWatchStore(state)),
     linkHealth: state.auditedStore('linkHealth', new DurableLinkHealthStore(state)),

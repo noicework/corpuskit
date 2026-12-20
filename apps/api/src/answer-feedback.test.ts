@@ -518,7 +518,8 @@ Deno.test('Insights reads comments only for the unhelpful answers it lists', () 
 Deno.test('the daily maintenance pass removes expired ratings (Durable Object)', async () => {
   const f = createEnforcementFixture()
   try {
-    const now = Date.now()
+    // The fixture's clock, which its stores age ratings by.
+    const now = f.now()
     for (
       const [slug, learningId, days] of [
         ['a', 'learning-expired', ANSWER_FEEDBACK_DAYS + 1],

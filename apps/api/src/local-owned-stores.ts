@@ -43,12 +43,16 @@ interface RequestMutation {
   parent?: RequestMutation
 }
 
-/** One runtime's shared stores, using its existing SQL connection and request audit context. */
+/**
+ * One runtime's shared stores, using its existing SQL connection and request audit context.
+ * `now` is the runtime's one clock for the stores that age records out.
+ */
 export function localOwnedStores(
   dataDir: string,
   database: RbacDatabase,
   audit: Pick<AuditStore, 'append'>,
   tenantEnv?: Record<string, string | undefined>,
+  now: () => number = Date.now,
 ) {
   const requests = new AsyncLocalStorage<RequestMutation>()
   const operations = new AsyncLocalStorage<{ name: string; args: unknown[] }>()
@@ -309,12 +313,12 @@ export function localOwnedStores(
     erasureTransaction: <T>(slug: string, work: () => T): T => erasure.erase(slug, work) as T,
     answerRecords: wrap(
       'answerRecords',
-      new AnswerRecordStore(answerRecordState),
+      new AnswerRecordStore(answerRecordState, now),
       (args) => answerRecordState.mutationPaths(args),
     ),
     insights: wrap('insights', new InsightsStore(dataDir), files('insights', 'jsonl')),
-    feedback: wrap('feedback', new FeedbackStore(dataDir), files('feedback')),
-    siteFeedback: wrap('siteFeedback', new SiteFeedbackStore(dataDir), files('site-feedback')),
+    feedback: wrap('feedback', new FeedbackStore(dataDir, now), files('feedback')),
+    siteFeedback: wrap('siteFeedback', new SiteFeedbackStore(dataDir, now), files('site-feedback')),
     routing: wrap('routing', new RoutingLog(dataDir), files('routing', 'jsonl')),
     suggestions: wrap('suggestions', new SuggestionStore(dataDir), files('suggestions')),
     kgProposals: kgStore,
