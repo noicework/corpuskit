@@ -393,7 +393,7 @@ for (const adapter of ['durable', 'local'] as const) {
   Deno.test(`${adapter}: shortening retention restores deleted evidence if mutation audit fails`, async () => {
     const f = createEnforcementFixture({}, adapter)
     try {
-      const record = answerRecordFixture('a', Date.now() - 60 * DAY)
+      const record = answerRecordFixture('a', f.now() - 60 * DAY)
       f.stores.answerRecords.record('a', record)
       f.database.exec(
         "CREATE TRIGGER evidence_fail_local_audit BEFORE INSERT ON audit_events WHEN NEW.action = 'local.mutation' BEGIN SELECT RAISE(ABORT, 'fixture audit failure'); END",
